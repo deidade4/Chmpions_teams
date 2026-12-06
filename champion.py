@@ -1,32 +1,57 @@
 import numpy as np
+import matplotlib.pyplot as plt
 
 datos = np.loadtxt(
-    "C:/Users/Estudiante/Downloads/equipos Champions.csv",
+    "C:/Users/Personal/Downloads/Champions/input/equiposChampions.csv",
     skiprows=1,
     delimiter=",",
     dtype=str,
+    
 )
 
-print(datos)
 
-equipos=[] 
-pais=[]
-pGanados=[]
+equipos = []
+paises = []
+ganados = []
+empatados = []
+perdidos = []
+golFavor = []
+golContra = []
+puntos = []
+difGoles = []
 
-pEmpate=[] 
-
-pPerdido=[] 
-
-golFavor=[] 
-
-golContra=[] 
-
-for i in range (0, datos [0].size):
+for i in range(len(datos)):
     equipos.append(datos[i][0])
-    pais.append(datos[i][1])
-    pGanados.append(datos [i] [2])
-    pEmpate.append(datos[i][3])
-    pPerdido.append(datos[i][4])
-    golFavor.append(datos [i] [5])
-    golContra.append(datos [i][6])
-print(pais, pGanados,pEmpate,pPerdido,golFavor, golContra)
+    paises.append(datos[i][1])
+    ganados.append(int(datos[i][2]))
+    empatados.append(int(datos[i][3]))
+    perdidos.append(int(datos[i][4]))
+    golFavor.append(int(datos[i][5]))
+    golContra.append(int(datos[i][6]))
+
+    puntos.append(ganados[i]*3 + empatados[i])
+    difGoles.append(golFavor[i]- golContra[i])
+
+
+
+tabla = np.column_stack((equipos, puntos, difGoles))
+np.savetxt(
+    "C:/Users/Personal/Downloads/Champions/tablaequiposChampions.csv",
+    tabla,
+    delimiter=",",
+    fmt="%s",
+    header="Equipo,Puntos,DiferenciaGoles",
+    comments="",
+    encoding="utf-8",
+)
+
+
+plt.ylim(0,20)
+plt.figure(figsize=(12, 8))
+plt.bar(equipos, puntos)
+plt.title("Puntos - Champions League")
+plt.xlabel("Equipos")
+plt.ylabel("Puntos")
+plt.tight_layout()
+plt.savefig("puntos_champions.png")
+plt.show()
